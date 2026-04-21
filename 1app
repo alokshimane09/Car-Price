@@ -1,0 +1,27 @@
+import streamlit as st
+import pandas as pd 
+import pickle as pkl
+pipe = pkl.load(open("CPP.pkl","rb+"))
+ds = pd.read_csv("clean_data.csv")
+
+companies = sorted(ds["company"].unique())
+st.title("Car Project")
+company = st.selectbox("Enter Company name",companies)
+names = sorted(ds[ds["company"]==company]["name"].unique())
+name = st.selectbox("Enter Car Name",names)
+st.write(name)
+year = st.number_input("Enter year",min_value=1995,max_value=2025)
+kms_driven = st.number_input("Enter Kilomenter")
+fuel_types = sorted(ds["fuel_type"].unique())
+fuel_type = st.selectbox("Enter Fuel Type",fuel_types)
+car_images = {
+    "Maruti Swift": ""C:\Users\Alokshi Mane\Downloads\car image.jpg"",
+}
+
+if name in car_images:
+    st.image(car_images[name], use_container_width=True)
+
+if st.button("check"):
+    input = pd.DataFrame(data=[[name,company,year,kms_driven,fueltype]],columns=['name', 'company', 'year',  'kms_driven', 'fuel_type'])
+    result = pipe.predict(input)
+    st.write(result)
